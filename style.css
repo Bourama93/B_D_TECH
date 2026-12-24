@@ -1,0 +1,103 @@
+/* B_D_Tech – Feuille de style de base du site (V1 + éléments communs V2) */
+
+/* 1. VARIABLES : palette officielle (Nuit, Bleu, Cyan, Blanc) et couleurs des thèmes clair / sombre */
+:root{--nuit:#0F172A;--bleu:#2563EB;--cyan:#38BDF8;--blanc:#F8FAFC;
+--bg:#F8FAFC;--surface:#FFFFFF;--text:#0F172A;--muted:#475569;--accent:#2563EB;--line:#CBD5E1;--hdr:rgba(248,250,252,.92);--btn-bg:#2563EB;--btn-text:#F8FAFC;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F172A;--surface:#162238;--text:#F8FAFC;--muted:#A8B5C9;--accent:#38BDF8;--line:#27364F;--hdr:rgba(15,23,42,.92);--btn-bg:#38BDF8;--btn-text:#0F172A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F172A;--surface:#162238;--text:#F8FAFC;--muted:#A8B5C9;--accent:#38BDF8;--line:#27364F;--hdr:rgba(15,23,42,.92);--btn-bg:#38BDF8;--btn-text:#0F172A;color-scheme:dark}
+/* 2. BASE : réinitialisation, typographie (Inter pour le texte, Poppins pour les titres), liens */
+*,*::before,*::after{box-sizing:inherit}
+/* Défilement doux vers les ancres, en tenant compte de l’en-tête fixe */
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 7rem)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+/* Barre translucide sous l’encoche des téléphones (zone sûre) */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hdr);backdrop-filter:blur(10px)}
+h1,h2,h3{font-family:Poppins,Inter,system-ui,sans-serif;line-height:1.2;margin:0}
+a{color:var(--accent)}
+/* Contour visible lors de la navigation au clavier (accessibilité) */
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:4px}
+/* 3. MISE EN PAGE : conteneur centré */
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+/* 4. EN-TÊTE ET NAVIGATION */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hdr);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem;padding-top:.7rem;padding-bottom:.7rem}
+.logo{font:700 1.15rem Poppins,sans-serif;color:var(--text);text-decoration:none}
+.logo i{font-style:normal;color:var(--accent)}
+nav{display:flex;gap:1.25rem;order:3;width:100%;overflow-x:auto;scrollbar-width:none}
+nav a{color:var(--text);text-decoration:none;font-weight:500;font-size:.92rem;padding:.3rem 0;white-space:nowrap;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--accent)}
+.tools{display:flex;gap:.5rem;align-items:center}
+/* 5. BOUTONS ET COMMANDES */
+.btn{display:inline-block;font:600 .95rem Inter,sans-serif;text-decoration:none;padding:.75rem 1.3rem;border-radius:8px;border:2px solid var(--btn-bg);background:var(--btn-bg);color:var(--btn-text);cursor:pointer}
+.btn.alt{background:transparent;color:inherit;border-color:currentColor}
+.btn.sm{padding:.45rem .9rem;font-size:.85rem}
+.theme{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;font-size:1rem}
+@media(min-width:760px){nav{order:0;width:auto}.bar{flex-wrap:nowrap}}
+/* 6. ACCUEIL (hero) : fond Nuit et quadrillage */
+.hero{background:var(--nuit);color:var(--blanc);position:relative;overflow:hidden;border-bottom:1px solid #1E293B}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(56,189,248,.09) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(56,189,248,.09) 1px,transparent 1px) 0 0/44px 44px;-webkit-mask-image:radial-gradient(ellipse 80% 90% at 75% 20%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 80% 90% at 75% 20%,#000 20%,transparent 75%)}
+.hero::after{content:"";position:absolute;width:520px;height:520px;right:-180px;top:-200px;background:radial-gradient(circle,rgba(37,99,235,.55),transparent 65%)}
+.hero .wrap{position:relative;z-index:1;padding-top:5rem;padding-bottom:5.5rem}
+.hero h1{font-size:clamp(2.2rem,6.4vw,4.2rem);font-weight:700;max-width:16ch;letter-spacing:-.02em}
+.hero p{max-width:52ch;color:#CBD5E1;font-size:1.1rem;margin:1.4rem 0 2rem}
+.hero .btn{background:var(--cyan);border-color:var(--cyan);color:var(--nuit)}
+.hero .btn.alt{background:transparent;color:var(--blanc);border-color:#64748B}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+/* 7. SECTIONS ET TITRES */
+section{padding:4.5rem 0}
+.head{max-width:60ch;margin-bottom:2.5rem}
+.head h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:.7rem}
+.head p{color:var(--muted);margin:0}
+/* 8. SERVICES : liste en grille */
+.svc{display:grid;gap:0 3rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.svc article{border-top:2px solid var(--accent);padding:1.1rem 0 2rem}
+.svc h3{font-size:1.15rem;margin-bottom:.45rem}
+.svc p{margin:0;color:var(--muted)}
+/* 9. À PROPOS : fond alterné et valeurs */
+.alt-bg{background:var(--surface);border-block:1px solid var(--line)}
+.two{display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.two h3{font-size:1.4rem;margin-bottom:.6rem;color:var(--accent)}
+.two p{margin:0;max-width:52ch}
+.vals{margin:3rem 0 0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.vals div{background:var(--bg);padding:1.3rem}
+.vals dt{font:600 1.05rem Poppins,sans-serif;margin-bottom:.3rem}
+.vals dd{margin:0;color:var(--muted);font-size:.95rem}
+/* 10. RÉALISATIONS : cartes avec vignette en dégradé */
+.proj{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.thumb{aspect-ratio:16/9;display:flex;align-items:flex-end;padding:1rem;color:var(--blanc);font:600 .95rem Poppins,sans-serif}
+.t1{background:linear-gradient(135deg,#0F172A,#2563EB)}
+.t2{background:linear-gradient(135deg,#2563EB,#38BDF8);color:var(--nuit)}
+.t3{background:linear-gradient(135deg,#0F172A 30%,#38BDF8)}
+.card div:last-child{padding:1.2rem 1.3rem 1.5rem}
+.card h3{font-size:1.1rem;margin-bottom:.4rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+/* 11. CONTACT : formulaire et carte de coordonnées */
+.contact{display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+label{display:block;font-weight:500;font-size:.92rem;margin-bottom:1rem}
+input,textarea{display:block;width:100%;margin-top:.35rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}
+textarea{min-height:8rem;resize:vertical}
+.info{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.6rem}
+.info h3{font-size:1.1rem;margin-bottom:1rem}
+.info p{margin:0 0 .9rem;color:var(--muted)}
+.info b{display:block;color:var(--text);font-weight:600}
+.ok{min-height:1.5rem;margin:.8rem 0 0;color:var(--accent);font-weight:500}
+/* 12. PIED DE PAGE ET BOUTON WHATSAPP FLOTTANT */
+footer{background:var(--nuit);color:#94A3B8;padding:2rem 0;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem}
+.wa{position:fixed;right:1.1rem;bottom:calc(1.1rem + env(safe-area-inset-bottom,0px));z-index:30;box-shadow:0 8px 24px rgba(15,23,42,.35);border-radius:999px;padding:.8rem 1.2rem;background:#25D366;border-color:#25D366;color:#0F172A}
+/* 13. ACCESSIBILITÉ : désactive le défilement animé si demandé */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Liens du pied de page (lien Administration) */
+footer a{color:#CBD5E1}
+/* 14. RESPONSIVE : retour à la ligne des textes longs, menu mobile (☰) et petits écrans */
+.info{overflow-wrap:anywhere}
+.menu{display:none;width:2.4rem;height:2.4rem;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:1.15rem;cursor:pointer}
+@media(max-width:759px){
+.menu{display:inline-block}
+nav{display:none;flex-direction:column;gap:0;overflow:visible;padding-bottom:.4rem}
+nav.open{display:flex}
+nav a{padding:.8rem 0;border-bottom:1px solid var(--line);font-size:1rem}
+}
+@media(max-width:519px){.hide-s{display:none}}

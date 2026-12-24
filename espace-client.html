@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="design.css"><link rel="stylesheet" href="v2.css"><title>Espace client – B_D_Tech</title></head><body>
+<!-- EN-TÊTE de l’espace client -->
+<header><div class="wrap bar"><a class="logo" href="index.html">B_D_<i>Tech</i></a><div class="tools"><a class="btn alt sm" href="index.html">Retour au site</a></div></div></header>
+<!-- CONTENU PRINCIPAL -->
+<main class="wrap" style="padding-block:3rem">
+<!-- Saisie du code client communiqué par B_D_Tech -->
+<div class="narrow"><h1>Espace client</h1><p class="muted">Entrez le code client communiqué par B_D_Tech pour suivre vos commandes.</p>
+<label>Code client<input id="code" type="text" autocomplete="off" placeholder="Ex. BD-7K3Q9X"></label>
+<button class="btn" id="go" type="button">Voir mes commandes</button></div>
+<!-- Résultats : commandes liées au code (rempli par client.js) -->
+<div id="res" style="margin-top:2.5rem;max-width:640px"></div>
+</main>
+<!-- SCRIPTS : config, données partagées, logique de l’espace client -->
+<script src="config.js"></script><script src="data.js"></script><script src="client.js"></script>
+</body></html>

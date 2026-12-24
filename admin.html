@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="design.css"><link rel="stylesheet" href="v2.css"><title>Administration – B_D_Tech</title></head><body>
+<!-- EN-TÊTE de l’administration -->
+<header><div class="wrap bar"><a class="logo" href="index.html">B_D_<i>Tech</i></a><div class="tools"><a class="btn alt sm" href="index.html">Voir le site</a><button class="btn sm" id="out" type="button" hidden>Déconnexion</button></div></div></header>
+<!-- CONTENU PRINCIPAL -->
+<main class="wrap" style="padding-block:3rem">
+<!-- Écran de connexion (e-mail et mot de passe créés dans Supabase) -->
+<div id="login" class="narrow"><h1>Administration</h1><p class="muted">Accès réservé à l’équipe B_D_Tech.</p>
+<label>E-mail<input id="em" type="email" autocomplete="username"></label>
+<label>Mot de passe<input id="pw" type="password" autocomplete="current-password"></label>
+<button class="btn" id="go" type="button">Se connecter</button><p class="ok" id="err" role="status"></p></div>
+<!-- Panneau d’administration, visible après connexion -->
+<div id="panel" hidden>
+<h1>Gestion des contenus</h1>
+<div class="tabs"><button type="button" data-tab="contenus" aria-selected="true">Contenus du site</button><button type="button" data-tab="commandes" aria-selected="false">Commandes clients</button></div>
+<!-- Onglet 1 : modification des services et des réalisations -->
+<div id="contenus">
+<h2>Services</h2><div id="l-services"></div><button class="btn alt sm" type="button" data-add="services">Ajouter un service</button>
+<h2>Réalisations</h2><div id="l-projets"></div><button class="btn alt sm" type="button" data-add="projets">Ajouter une réalisation</button>
+<p style="margin-top:2rem"><button class="btn" id="save" type="button">Enregistrer</button> <span class="ok" id="msg" role="status"></span></p>
+</div>
+<!-- Onglet 2 : création et suivi des commandes clients -->
+<div id="commandes" hidden>
+<h2>Nouvelle commande</h2>
+<div class="form-o"><label>Nom du client<input id="o-client" type="text"></label><label>Code client<input id="o-code" type="text" placeholder="Ex. BD-7K3Q9X"></label><label>Prestation<select id="o-service"></select></label><button class="btn" id="add-order" type="button">Créer</button></div>
+<p class="ok" id="o-msg" role="status"></p>
+<h2>Commandes</h2><div id="l-orders"></div>
+</div></div>
+</main>
+<!-- SCRIPTS : config, données partagées, logique de l’administration -->
+<script src="config.js"></script><script src="data.js"></script><script src="admin.js"></script>
+</body></html>

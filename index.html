@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Adaptation aux téléphones et tablettes (site responsive) -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>B_D_Tech – Solutions numériques</title>
+<meta name="description" content="Six activités technologiques réunies dans une même équipe : conception, déploiement et accompagnement.">
+<!-- Polices Google : Poppins (titres) et Inter (texte) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- Feuilles de style : base (style.css) puis habillage visuel (design.css) -->
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="design.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<!-- Barre de progression de lecture (pilotée par script.js) -->
+<div class="progress" id="progress" aria-hidden="true"></div>
+<!-- EN-TÊTE : logo, navigation, bouton de thème, contact et menu mobile -->
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#accueil">B_D_<i>Tech</i></a>
+    <nav id="nav" aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#a-propos">À propos</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#contact">Contact</a>
+      <a href="espace-client.html">Espace client</a>
+    </nav>
+    <div class="tools">
+      <button class="theme" id="theme" type="button" aria-label="Changer de thème">◐</button>
+      <a class="btn sm hide-s" href="#contact">Nous contacter</a>
+      <button class="menu" id="menu" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- CONTENU PRINCIPAL -->
+<main id="accueil">
+  <!-- ACCUEIL : titre d’accroche, boutons d’action et composition visuelle -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+      <h1>Des solutions numériques fiables pour faire avancer votre activité</h1>
+      <p>Six domaines d’expertise réunis dans une même équipe pour concevoir, déployer et accompagner vos projets, de l’idée à la mise en ligne.</p>
+      <div class="cta">
+        <a class="btn" href="#services">Découvrir nos services</a>
+        <a class="btn alt" href="#" data-wa>Écrire sur WhatsApp</a>
+      </div>
+      </div>
+      <!-- Composition décorative : fenêtre d’application et pastilles flottantes -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>bdtech.app</span></div>
+          <div class="win-body">
+            <div class="ln w60"></div><div class="ln w85 b"></div><div class="ln w40 c"></div><div class="ln w70"></div>
+            <div class="chart"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+          </div>
+        </div>
+        <div class="chip chip1"><span class="dot"></span>Commande livrée</div>
+        <div class="chip chip2">Android et SaaS</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BANDEAU DÉFILANT : rappel des six activités (décoratif, la liste est dupliquée pour une boucle continue) -->
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span>Sites web</span><span>Applications Android</span><span>Logiciels sur mesure</span><span>Solutions SaaS</span><span>Maintenance informatique</span><span>Conseil numérique</span>
+    <span>Sites web</span><span>Applications Android</span><span>Logiciels sur mesure</span><span>Solutions SaaS</span><span>Maintenance informatique</span><span>Conseil numérique</span>
+  </div></div>
+
+  <!-- SERVICES : les six activités (modifiables depuis l’administration) -->
+  <section id="services">
+    <div class="wrap">
+      <div class="head">
+        <h2>Nos six activités</h2>
+        <p>Un interlocuteur unique pour l’ensemble de vos besoins technologiques.</p>
+      </div>
+      <div class="svc">
+        <!-- Un service = un bloc <article> (titre + description) -->
+        <article><h3>Développement de sites web</h3><p>Sites vitrines, plateformes web et sites professionnels.</p></article>
+        <article><h3>Applications mobiles</h3><p>Applications Android et solutions mobiles.</p></article>
+        <article><h3>Création de logiciels</h3><p>Logiciels de gestion, outils métiers et applications personnalisées.</p></article>
+        <article><h3>Solutions SaaS</h3><p>Applications accessibles en ligne et logiciels par abonnement.</p></article>
+        <article><h3>Maintenance informatique</h3><p>Diagnostic, dépannage, installation et entretien informatique.</p></article>
+        <article><h3>Conseil numérique</h3><p>Accompagnement des organisations dans leurs choix technologiques.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- À PROPOS : mission, vision et valeurs (bande sombre) -->
+  <section id="a-propos" class="dark">
+    <div class="wrap">
+      <div class="head"><h2>À propos</h2></div>
+      <div class="two">
+        <div><h3>Notre mission</h3><p>Mettre la technologie au service de vos objectifs, avec des solutions claires, durables et adaptées à votre réalité.</p></div>
+        <div><h3>Notre vision</h3><p>Devenir le partenaire numérique de référence des entreprises qui veulent grandir avec des outils modernes et maîtrisés.</p></div>
+      </div>
+      <dl class="vals">
+        <div><dt>Excellence</dt><dd>Un travail soigné, testé et livré dans les délais.</dd></div>
+        <div><dt>Transparence</dt><dd>Des devis clairs et un suivi régulier de l’avancement.</dd></div>
+        <div><dt>Innovation</dt><dd>Des outils actuels choisis pour leur utilité réelle.</dd></div>
+        <div><dt>Proximité</dt><dd>Une équipe disponible, qui parle votre langage.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- RÉALISATIONS : projets présentés (modifiables depuis l’administration) -->
+  <section id="realisations">
+    <div class="wrap">
+      <div class="head">
+        <h2>Réalisations</h2>
+        <p>Quelques projets menés avec nos clients. Remplacez ces exemples par vos propres réalisations.</p>
+      </div>
+      <div class="proj">
+        <div class="card"><div class="thumb t1">Plateforme de réservation</div><div><h3>Réservation en ligne</h3><p>Site web et tableau de bord pour gérer les rendez-vous d’un réseau de cabinets.</p></div></div>
+        <div class="card"><div class="thumb t2">Application mobile</div><div><h3>Suivi de livraisons</h3><p>Application mobile pour suivre les commandes en temps réel et prévenir les clients.</p></div></div>
+        <div class="card"><div class="thumb t3">Identité de marque</div><div><h3>Refonte d’image</h3><p>Nouvelle identité visuelle, site vitrine et supports de communication.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPEL À L’ACTION : invitation à lancer un projet -->
+  <section class="cta-sec">
+    <div class="wrap">
+      <div class="cta-card">
+        <h2>Un projet en tête ? Parlons-en.</h2>
+        <p>Décrivez votre besoin : site, application, logiciel ou accompagnement. Nous revenons vers vous rapidement.</p>
+        <div class="cta">
+          <a class="btn" href="#contact">Nous écrire</a>
+          <a class="btn alt" href="#" data-wa>Discuter sur WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT : formulaire et coordonnées (e-mail, téléphone, WhatsApp renseignés par script.js) -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="head">
+        <h2>Contact</h2>
+        <p>Décrivez votre projet, nous vous répondons rapidement.</p>
+      </div>
+      <div class="contact">
+        <form id="form" novalidate>
+          <label>Nom<input name="nom" type="text" autocomplete="name" required></label>
+          <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+          <label>Message<textarea name="message" required></textarea></label>
+          <button class="btn" type="submit">Envoyer le message</button>
+          <p class="ok" id="ok" role="status"></p>
+        </form>
+        <div class="info">
+          <h3>Coordonnées</h3>
+          <p><b>E-mail</b><a href="#" data-mail></a></p>
+          <p><b>Téléphone</b><span data-tel></span></p>
+          <p><b>Adresse</b>Votre adresse, Ville, Pays</p>
+          <a class="btn" href="#" data-wa>Discuter sur WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- PIED DE PAGE -->
+<footer>
+  <div class="wrap foot">
+    <div><a class="logo" href="#accueil">B_D_<i>Tech</i></a><p>Solutions numériques pour les entreprises et les organisations.</p></div>
+    <div><b>Navigation</b><a href="#services">Services</a><a href="#a-propos">À propos</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a></div>
+    <div><b>Espaces</b><a href="espace-client.html">Espace client</a><a href="admin.html">Administration</a></div>
+  </div>
+  <div class="wrap copy">© 2026 B_D_Tech. Tous droits réservés.</div>
+</footer>
+
+<!-- Bouton WhatsApp flottant (le lien est défini dans script.js) -->
+<a class="btn wa" href="#" data-wa aria-label="Contacter sur WhatsApp">WhatsApp</a>
+
+<!-- SCRIPTS : config (Supabase), données partagées, puis comportement du site -->
+<script src="config.js"></script><script src="data.js"></script><script src="script.js"></script>
+</body>
+</html>
