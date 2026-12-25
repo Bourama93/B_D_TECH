@@ -63,9 +63,9 @@ var DEFAULTS = {
     { t: "Conseil numérique", d: "Accompagnement des organisations dans leurs choix technologiques." }
   ],
   projets: [
-    { t: "Réservation en ligne", d: "Site web et tableau de bord pour gérer les rendez-vous d’un réseau de cabinets." },
-    { t: "Suivi de livraisons", d: "Application mobile pour suivre les commandes en temps réel et prévenir les clients." },
-    { t: "Refonte d’image", d: "Nouvelle identité visuelle, site vitrine et supports de communication." }
+    { t: "Vexaplay", d: "Application développée par B_D_Tech.", img: "images/vexaplay.jpg" },
+    { t: "Bamagest", d: "Logiciel de gestion conçu pour simplifier le suivi quotidien de l’activité.", img: "images/bamagest.jpg" },
+    { t: "Gestion scolaire", d: "Logiciel de gestion d’établissements scolaires : élèves, classes, notes et suivi administratif.", img: "images/gestion-scolaire.jpg" }
   ]
 };
 

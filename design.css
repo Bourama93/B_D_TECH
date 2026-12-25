@@ -131,3 +131,39 @@ footer .foot p{margin:.6rem 0 0;max-width:32ch}
 footer .copy{display:block;margin-top:2rem;padding-top:1.2rem;border-top:1px solid #1E293B;font-size:.85rem}
 footer .logo{color:#F8FAFC}
 footer .logo i{color:#38BDF8}
+
+/* 19. RÉALISATIONS AVEC PHOTOS : l’image couvre la vignette ; sans photo, le dégradé et le nom du projet restent visibles */
+.thumb img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.thumb:has(img)::before,.thumb:has(img)::after{display:none}
+.card:hover .thumb img{transform:scale(1.05)}
+
+/* 20. ADAPTATION AU TÉLÉPHONE : zones tactiles, espacements, marges d’écran et survols */
+html{-webkit-text-size-adjust:100%}
+a,button{-webkit-tap-highlight-color:transparent}
+.btn,.menu,.theme,.tabs button,input,select,textarea{touch-action:manipulation}
+.wrap{padding-left:max(1.25rem,env(safe-area-inset-left));padding-right:max(1.25rem,env(safe-area-inset-right))}
+@media(max-width:759px){
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4.5rem)}
+section{padding:3.75rem 0}
+.cta-sec{padding:.5rem 0 3rem}
+.head{margin-bottom:1.75rem}
+.hero .hero-grid{padding-top:2.5rem;padding-bottom:3.5rem;gap:2.75rem}
+.hero p{font-size:1rem}
+.cta .btn{flex:1 1 100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;text-align:center}
+.btn.sm{min-height:44px}
+.menu,.theme{width:44px;height:44px}
+nav a{display:flex;align-items:center;min-height:48px}
+.svc article{padding:1.4rem}
+.cta-card .btn{width:100%}
+footer{padding-bottom:calc(6rem + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:519px){.hide-s{display:none!important}}
+/* Écrans tactiles : pas d’effet de survol qui reste « collé » après un appui */
+@media(hover:none){
+.btn:hover{transform:none}
+.svc article:hover,.card:hover{transform:none;box-shadow:var(--shadow)}
+.svc article:hover:not(:first-child),.card:hover{border-color:var(--line)}
+.svc article::after,.card::after{display:none}
+.card:hover .thumb img{transform:none}
+}

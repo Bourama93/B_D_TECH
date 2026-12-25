@@ -7,7 +7,7 @@ var waUrl = "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent("Bonjour, 
 // Injecte les coordonnées dans la page (liens WhatsApp, e-mail et téléphone)
 document.querySelectorAll("[data-wa]").forEach(function (a) { a.href = waUrl; a.target = "_blank"; a.rel = "noopener"; });
 document.querySelectorAll("[data-mail]").forEach(function (a) { a.href = "mailto:" + CFG.mail; a.textContent = CFG.mail; });
-document.querySelectorAll("[data-tel]").forEach(function (s) { s.textContent = CFG.tel; });
+document.querySelectorAll("[data-tel]").forEach(function (s) { s.textContent = CFG.tel; s.href = "tel:" + CFG.tel.replace(/\s/g, ""); });
 
 // Bouton de bascule thème clair / sombre
 document.getElementById("theme").addEventListener("click", function () {
@@ -45,7 +45,13 @@ document.getElementById("form").addEventListener("submit", function (e) {
     fill(".proj", c.projets, function (x, i) {
       var card = el("div", "card"), body = el("div");
       body.append(el("h3", "", x.t), el("p", "", x.d));
-      card.append(el("div", "thumb t" + (i % 3 + 1)), body);
+      var th = el("div", "thumb t" + (i % 3 + 1));
+      th.append(el("span", "", x.t));
+      if (x.img) {
+        var im = el("img"); im.src = x.img; im.alt = "Capture d’écran du projet " + x.t; im.loading = "lazy";
+        im.onerror = function () { im.remove(); }; th.append(im);
+      }
+      card.append(th, body);
       return card;
     });
     reveal();
@@ -59,6 +65,9 @@ document.getElementById("form").addEventListener("submit", function (e) {
   function set(o) { n.classList.toggle("open", o); b.setAttribute("aria-expanded", o); }
   b.addEventListener("click", function () { set(!n.classList.contains("open")); });
   n.addEventListener("click", function (e) { if (e.target.tagName === "A") set(false); });
+  // Fermeture avec la touche Échap ou en touchant en dehors de l’en-tête
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  document.addEventListener("click", function (e) { if (!e.target.closest("header")) set(false); });
 })();
 
 // Animations d’apparition au défilement : ajoute .rv aux blocs puis .in quand ils deviennent visibles
